@@ -1,0 +1,21 @@
+version: '3.8'
+
+# macOS-compatible docker-compose configuration
+# Note: macOS Docker Desktop doesn't support host networking mode
+# Network monitoring will be limited but the app will still work
+
+services:
+  network-monitor:
+    build: .
+    container_name: network-monitor
+    ports:
+      - "8000:8000"
+    # Host networking not available on macOS, using bridge network
+    privileged: true
+    volumes:
+      - /proc:/proc:ro
+      - /sys:/sys:ro
+    environment:
+      - PYTHONUNBUFFERED=1
+    restart: unless-stopped
+

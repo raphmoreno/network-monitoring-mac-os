@@ -1,0 +1,25 @@
+version: '3.8'
+
+services:
+  network-monitor:
+    build: .
+    container_name: network-monitor
+    ports:
+      - "8000:8000"
+    # On Linux, use host networking for better network monitoring
+    # On macOS, host networking isn't supported by Docker Desktop
+    # Remove network_mode on macOS or use regular bridge networking
+    network_mode: "host"
+    privileged: true
+    volumes:
+      # Linux system directories for network monitoring
+      - /proc:/proc:ro
+      - /sys:/sys:ro
+    environment:
+      - PYTHONUNBUFFERED=1
+    restart: unless-stopped
+    # For macOS compatibility, you may need to:
+    # 1. Remove network_mode: "host" line
+    # 2. Run with: docker-compose up --build
+    # Note: Network monitoring may be limited on macOS without host mode
+

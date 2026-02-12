@@ -1,0 +1,17 @@
+node_modules
+__pycache__
+*.pyc
+*.pyo
+*.pyd
+.Python
+env/
+venv/
+.venv
+dist/
+build/
+*.egg-info
+.git
+.gitignore
+.DS_Store
+*.log
+
